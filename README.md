@@ -23,3 +23,17 @@
 本仓库与 `110we/corecome-out` 存在相关代码和历史资料。是否整合、迁移或归档，应以完整分支、提交历史和文件级比较为依据；不得仅凭 README 或目录名称推断代码已经合并。
 
 公开介绍只保留项目名称与总体定位，不在此页面展开内部实现细节。构建和测试状态以实际运行记录为准。
+
+## 跨仓库协作
+
+本仓库的协作职责、接口边界与集成状态见 [INTEGRATION.md](INTEGRATION.md)。跨仓库改动在独立集成分支和 PR 中进行；原始仓库历史保持不变。
+
+
+## 构建入口
+
+默认 `make` 只构建两个维护中的内核：`kernels/bare/kernel`（COXVBN 主内核）与 `kernels/openkernel`（独立 OpenKernel）。
+
+- `make test`：运行 COXVBN 主内核的 QEMU 全量自检。
+- `make test-openkernel`：运行 OpenKernel 串口启动检查。
+- `make coxvbn-reference`：单独编译 `kernels/coxvbn` 历史早期 bring-up 参考源码；该目录只用于模块比较与移植审查，不计入维护内核数量，也不属于默认 `make`。
+- `make run-coxvbn-reference`：可选启动该历史参考镜像。
